@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Students and Test Attendees{% endblock %}
+{% block content %}
+  <div class="welcome">
+    <h1>Student Details and Test Attendees</h1>
+    <p>See every candidate's details, choose a test, and tick the students who are going to attend it.</p>
+  </div>
+
+  <div class="section" style="margin-top:0">
+    <form method="GET" class="toolbar">
+      <select name="test" class="form-control" onchange="this.form.submit()">
+        <option value="">All students (no test selected)</option>
+        {% for t in tests %}<option value="{{ t.id }}" {% if test and test.id == t.id %}selected{% endif %}>Test {{ t.test_number }} - {{ t.title }}{% if not t.is_published %} (not published){% endif %}</option>{% endfor %}
+      </select>
+      <select name="batch" class="form-control" onchange="this.form.submit()">
+        <option value="">All batches</option>
+        {% for b in batches %}<option value="{{ b }}" {% if b == batch %}selected{% endif %}>{{ b }}</option>{% endfor %}
+      </select>
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search name, reg. no, college...">
+      {% if test %}<label class="muted"><input type="checkbox" name="only" value="assigned" {% if only %}checked{% endif %} onchange="this.form.submit()"> Only attendees of this test</label>{% endif %}
+      <button class="btn btn-light" type="submit">Search</button>
+      <a class="btn btn-light" href="{% url 'attendees_export' %}?{{ export_query }}">Download CSV</a>
+    </form>
+
+    <form method="POST" id="assignForm">
+      {% csrf_token %}
+      <input type="hidden" name="test" value="{{ test.id|default:'' }}">
+      <input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="batch" value="{{ batch }}">{% if only %}<input type="hidden" name="only" value="assigned">{% endif %}
+      {% if test %}
+        <div class="toolbar">
+          <button class="btn" name="action" value="assign" type="submit">Add ticked students to this test</button>
+          <button class="btn btn-danger" name="action" value="unassign" type="submit" onclick="return confirm('Remove the ticked students from this test? Students who already started keep their record.')">Remove ticked students</button>
+          <span class="muted">{{ rows|length }} student(s) shown</span>
+        </div>
+      {% else %}
+        <p class="muted" style="margin-bottom:14px">Select a test above to add or remove attendees. {{ rows|length }} student(s) shown.</p>
+      {% endif %}
+      <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            {% if test %}<th><input type="checkbox" onclick="document.querySelectorAll('.pick').forEach(c=>c.checked=this.checked)" aria-label="Select all"></th>{% endif %}
+            <th>Name</th><th>Reg. no</th><th>College / Department</th><th>Batch</th><th>Phone</th><th>Email</th>
+            {% if test %}<th>Status for this test</th><th>Score</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              {% if test %}<td><input class="pick" type="checkbox" name="students" value="{{ r.student.id }}"></td>{% endif %}
+              <td><b>{{ r.student.display_name }}</b><br><span class="muted">{{ r.student.username }}</span>
+                {% if not r.student.profile_complete %}<br><span class="badge amber">Details incomplete</span>{% endif %}</td>
+              <td>{{ r.student.register_number|default:"-" }}</td>
+              <td>{{ r.student.college|default:"-" }}<br><span class="muted">{{ r.student.department }}</span></td>
+              <td>{{ r.student.batch|default:"-" }}</td>
+              <td>{{ r.student.phone|default:"-" }}</td>
+              <td>{{ r.student.email|default:"-" }}</td>
+              {% if test %}
+                <td><span class="badge {% if r.status == 'Submitted' %}green{% elif r.status == 'Not assigned' %}{% elif 'RED' in r.status %}red{% elif r.status == 'In progress' %}blue{% else %}amber{% endif %}">{{ r.status }}</span></td>
+                <td>{% if r.attempt and r.attempt.status == 'SUBMITTED' %}<a href="{% url 'exam_result' r.attempt.id %}">{{ r.attempt.score }} - view</a>{% else %}-{% endif %}</td>
+              {% endif %}
+            </tr>
+          {% empty %}
+            <tr><td colspan="9">No students found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </form>
+  </div>
+{% endblock %}

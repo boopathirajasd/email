@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Secure Online Skill Assessment{% endblock %}
+{% block main_class %}full{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">RAJA NIVI CENTER &middot; 100 MODEL TEST SYSTEM</span>
+    <h1>Test your skills. Know exactly what you missed.</h1>
+    <p>A secure online test platform for students: camera-monitored exams, a trainer-controlled roster, instant scoring and a full review of every missed answer.</p>
+    <div class="actions-row">
+      <a class="btn btn-lg" style="background:#fff;color:#2447c4" href="{% url 'login' %}">Login</a>
+      <a class="btn btn-lg btn-outline" href="{% url 'register' %}">Student Registration</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Everything for a fair assessment</h2>
+  <p class="sub">Built for students, trainers and admins.</p>
+  <div class="grid3">
+    <div class="feature"><div class="ico">&#127891;</div><h3>Student details</h3><p>Name, register number, college, department and batch are collected once and shown on every test and result.</p></div>
+    <div class="feature"><div class="ico">&#128249;</div><h3>Camera and full-screen test</h3><p>The camera stays ON and the test runs in full screen. Nothing is recorded or uploaded.</p></div>
+    <div class="feature"><div class="ico">&#128680;</div><h3>Red-alert lock</h3><p>Changing tab, leaving full screen or turning the camera off locks the test until the trainer gives permission.</p></div>
+    <div class="feature"><div class="ico">&#9201;</div><h3>Server-side timer</h3><p>Time is counted on the server, so the browser cannot pause or extend the test.</p></div>
+    <div class="feature"><div class="ico">&#9989;</div><h3>Missed answers shown</h3><p>After submitting, students see every wrong or unanswered question with the correct answer and explanation.</p></div>
+    <div class="feature"><div class="ico">&#128202;</div><h3>Trainer reports</h3><p>Choose who attends each test, watch live status and download results as CSV.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>How it works</h2>
+  <p class="sub">Four simple steps.</p>
+  <div class="steps">
+    <div class="step"><h3>Register</h3><p>Student creates an account with full candidate details.</p></div>
+    <div class="step"><h3>Get assigned</h3><p>The trainer adds the student to a published model test.</p></div>
+    <div class="step"><h3>Take the test</h3><p>Accept the declaration, allow the camera and answer the questions.</p></div>
+    <div class="step"><h3>Review answers</h3><p>See the score and the correct answers of every missed question.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to start?</h2>
+  <p>Login with your username or create your student account.</p>
+  <div class="actions-row">
+    {% if request.user.is_authenticated %}
+      <a class="btn btn-lg" href="{% url 'dashboard' %}">Go to my dashboard</a>
+    {% else %}
+      <a class="btn btn-lg" href="{% url 'login' %}">Login</a>
+      <a class="btn btn-lg" href="{% url 'register' %}">Create student account</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

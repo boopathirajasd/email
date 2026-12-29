@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Start Requests{% endblock %}
+{% block content %}
+  <div class="welcome"><h1>Start Requests</h1><p>Students who clicked their test link and are waiting. This page refreshes every 8 seconds.</p></div>
+  <div class="section" style="margin-top:0">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="scroll-x"><table>
+        <thead><tr><th>Student</th><th>Reg. no</th><th>Email</th><th>Test</th><th>Asked at</th><th></th></tr></thead>
+        <tbody>{% for a in waiting %}<tr>
+          <td><input type="hidden" name="listed" value="{{ a.id }}"><b>{{ a.student.display_name }}</b></td>
+          <td>{{ a.student.register_number|default:"-" }}</td><td>{{ a.student.email }}</td>
+          <td>{{ a.model_test.title }}</td><td>{{ a.requested_at|date:"H:i" }}</td>
+          <td><button class="btn btn-sm" name="allow" value="{{ a.id }}">Allow</button></td>
+        </tr>{% empty %}<tr><td colspan="6">No student is waiting.</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% if waiting %}<div class="actions-row"><button class="btn" name="allow" value="all">Allow all listed</button></div>{% endif %}
+    </form>
+  </div>
+  <script>setTimeout(()=>location.replace(location.href),8000)</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Access not allowed{% endblock %}
+{% block content %}
+<div class="error-box">
+  <div class="big">403</div>
+  <h1>This page is not for your account</h1>
+  <p>
+    {% if request.user.is_authenticated %}
+      You are logged in as <b>{{ request.user.display_name }}</b> ({{ request.user.get_role_display }}).
+      This page needs a different role (for example a trainer or admin).
+    {% else %}
+      Please login to continue.
+    {% endif %}
+  </p>
+  <div class="actions-row" style="justify-content:center">
+    {% if request.user.is_authenticated %}
+      <a class="btn" href="{% url 'dashboard' %}">Go to my dashboard</a>
+      <form method="POST" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-light" type="submit">Logout and switch account</button></form>
+    {% else %}
+      <a class="btn" href="{% url 'login' %}">Login</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

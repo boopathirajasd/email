@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Result - {{ test.title }}{% endblock %}
+{% block content %}
+  <div class="welcome">
+    <h1>Result: {{ test.title }}</h1>
+    <p>
+      <b>{{ candidate.display_name }}</b>
+      {% if candidate.register_number %} &middot; Reg. no. {{ candidate.register_number }}{% endif %}
+      {% if candidate.college %} &middot; {{ candidate.college }}{% endif %}
+      {% if candidate.batch %} &middot; Batch {{ candidate.batch }}{% endif %}
+    </p>
+    <p class="muted">Submitted {{ attempt.submitted_at|date:"d M Y, H:i" }}</p>
+  </div>
+
+  {% if attempt.auto_submitted %}
+    <div class="message error"><b>This test was submitted automatically.</b> {{ attempt.submit_note|default:"The time was over." }}</div>
+  {% endif %}
+
+  <div class="cards">
+    <div class="card"><h3>Your marks</h3><div class="number">{{ result.score }} / {{ result.total }}</div><div class="muted">{{ percent }}%</div></div>
+    <div class="card"><h3>Correct</h3><div class="number">{{ result.correct }}</div></div>
+    <div class="card"><h3>Partial</h3><div class="number" style="color:#e6a23c">{{ result.partial }}</div></div>
+    <div class="card"><h3>Wrong</h3><div class="number" style="color:#d9485f">{{ result.wrong }}</div></div>
+    <div class="card"><h3>Not answered</h3><div class="number" style="color:#e6a23c">{{ result.unanswered }}</div></div>
+    <div class="card"><h3>Time used</h3><div class="number">{{ time_used }}</div></div>
+    <div class="card"><h3>Red alerts</h3><div class="number" style="color:{% if alerts %}#d9485f{% else %}#12a995{% endif %}">{{ alerts }}</div></div>
+  </div>
+  {% if result.pending %}
+    <p class="muted" style="margin-top:12px">{{ result.pending }} mark{{ result.pending|pluralize }} from programming answers {% if is_staff %}need{% else %}will be given by{% endif %} instructor review and {% if is_staff %}are{% else %}are not{% endif %} included in the score above.</p>
+  {% endif %}
+
+  {% if not show_answers %}
+    <div class="section"><h2>Answers are hidden</h2><p>Your trainer has chosen not to show the correct answers for this test. Please contact your trainer to discuss your result.</p></div>
+  {% endif %}
+
+  <div class="section">
+    <h2>{% if is_staff %}Questions where marks were lost{% else %}Questions where you lost marks{% endif %} ({{ missed|length }})</h2>
+    {% for item in missed %}
+      {% include 'exams/_review_item.html' %}
+    {% empty %}
+      <p>Great work - no question was missed.</p>
+    {% endfor %}
+  </div>
+
+  {% if waiting %}
+    <div class="section">
+      <h2>Programming answers waiting for instructor review ({{ waiting|length }})</h2>
+      {% for item in waiting %}
+        {% include 'exams/_review_item.html' %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="section">
+    <details>
+      <summary style="cursor:pointer;font-weight:bold;font-size:18px">Questions answered correctly ({{ right|length }})</summary>
+      <div style="margin-top:16px">
+        {% for item in right %}
+          {% include 'exams/_review_item.html' %}
+        {% empty %}
+          <p>No question was answered correctly.</p>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+
+  <div class="noprint" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+    {% if is_staff %}
+      <a class="btn btn-light" href="{% url 'results_list' %}">Back to results</a>
+    {% else %}
+      <a class="btn btn-light" href="{% url 'student_dashboard' %}">Back to dashboard</a>
+    {% endif %}
+    <button class="btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+{% endblock %}

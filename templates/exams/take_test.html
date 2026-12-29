@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{ test.title }} | Raja Nivi Secure Test</title>
+        <style>
+:root{--navy:#101b36;--navy2:#17284b;--blue:#315bea;--cyan:#27c5d8;--bg:#f3f6fc;--card:#fff;--ink:#18233d;--muted:#66728b;--line:#e3e9f3;--green:#0d9b73;--red:#d9485f;--amber:#e6a23c;--shadow:0 14px 40px rgba(24,42,82,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{background:linear-gradient(115deg,var(--navy),#203c72 70%,#24618a);color:white;padding:18px max(22px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 8px 25px #14264a30}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#6586ff);display:grid;place-items:center;font-weight:900;font-size:18px;color:#07152f}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand small{display:block;color:#c8d5f1;font-size:12px}.top-actions{display:flex;align-items:center;gap:10px}.timer{background:#ffffff17;border:1px solid #ffffff35;border-radius:12px;padding:8px 14px;font-weight:800;letter-spacing:1px;min-width:110px;text-align:center}.timer.warn{background:#8e2639}.wrap{max-width:1200px;margin:28px auto;padding:0 20px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:11px}.intro h2{font-size:29px;line-height:1.2;margin:5px 0}.intro p{margin:0;color:var(--muted)}.pill{background:#e8efff;color:#284bb6;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}.panel,.question-card,.student-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.sidebar{padding:20px;position:sticky;top:16px}.sidebar h3{font-size:14px;margin:0 0 14px}.student-card{padding:14px;margin-bottom:18px;box-shadow:none;background:#f8faff}.student-card label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:8px 0 4px}.student-card input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:white;outline:none}.student-card input:focus,.answer:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315bea16}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:8px 0}.progress{height:7px;background:#e9eef7;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.2s}.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}.qnav{border:1px solid var(--line);background:#f8faff;border-radius:8px;padding:8px 0;font-size:12px;font-weight:800;color:#53617b}.qnav.active{background:var(--blue);color:white;border-color:var(--blue)}.qnav.answered{border-color:#6bc7aa;background:#e9faf4;color:#087b5b}.qnav.active.answered{background:var(--blue);color:white}.legend{font-size:11px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#cbd4e2}.dot.green{background:#37b58d}.dot.blue{background:var(--blue)}
+.main{min-width:0}.exam-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 0 13px}.exam-head h3{margin:0;font-size:17px}.exam-head span{font-size:12px;color:var(--muted)}.question-card{padding:25px;min-height:360px}.qmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.type{background:#edf2ff;color:#3153bc;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}.marks{color:var(--muted);font-size:12px;font-weight:700}.question{font-size:19px;font-weight:750;margin:0 0 20px;line-height:1.45}.options{display:grid;gap:10px}.option{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:11px;transition:.15s;background:#fff}.option:hover{border-color:#9aafff;background:#f8faff}.option input{accent-color:var(--blue);width:16px;height:16px}.option:has(input:checked){border-color:var(--blue);background:#f1f4ff}.answer{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px;outline:none;background:#fbfcff}.codebox{min-height:190px;resize:vertical;font:13px/1.6 Consolas,monospace;tab-size:4}.hint{font-size:12px;color:var(--muted);margin-top:9px}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.btn{border:0;border-radius:10px;padding:10px 17px;font-weight:800;font-size:13px}.btn.primary{background:var(--blue);color:#fff;box-shadow:0 6px 14px #315bea30}.btn.secondary{background:#edf1f8;color:#34415d}.btn.outline{background:white;border:1px solid var(--line);color:#40506d}.btn.danger{background:var(--red);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.section-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tab{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#52617c;font-size:12px;font-weight:800}.tab.active{background:#eaf0ff;border-color:#cbd7ff;color:#284bb6}.notice{margin-top:15px;border-radius:12px;background:#fff8e9;border:1px solid #f4dfad;padding:12px 14px;color:#76551c;font-size:12px}.result{display:none;padding:28px}.result.show{display:block}.result-top{text-align:center;padding:15px 0 22px}.score-circle{width:116px;height:116px;border-radius:50%;margin:12px auto;background:linear-gradient(135deg,#e8f8f2,#dff2ff);border:7px solid #b9ead8;display:grid;place-items:center;color:#087b5b}.score-circle strong{font-size:29px;line-height:1}.score-circle small{display:block;font-size:11px}.result h2{margin:0;font-size:26px}.result p{color:var(--muted);margin:5px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat{background:#f7f9fd;border:1px solid var(--line);padding:13px;border-radius:12px}.stat strong{display:block;font-size:20px}.stat small{font-size:11px;color:var(--muted)}.review{border-top:1px solid var(--line);padding:14px 0}.review h4{margin:0 0 5px}.review small{color:var(--muted)}.review .correct{color:var(--green);font-weight:800}.review .wrong{color:var(--red);font-weight:800}.footer{text-align:center;color:#8490a6;font-size:11px;padding:25px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0c1735a8;z-index:20;place-items:center;padding:20px}.modal-backdrop.show{display:grid}.modal{background:#fff;border-radius:17px;padding:25px;max-width:430px;width:100%;box-shadow:0 25px 80px #0004}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.navgrid{grid-template-columns:repeat(10,1fr)}.intro{align-items:start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.topbar{padding:13px 15px}.brand h1{font-size:15px}.timer{min-width:90px;padding:7px}.wrap{padding:0 12px;margin:18px auto}.question-card{padding:17px}.question{font-size:17px}.navgrid{grid-template-columns:repeat(5,1fr)}.actions{flex-wrap:wrap}.actions button{flex:1}.stats{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}.topbar,.intro,.sidebar,.exam-head,.section-tabs,.question-card,.notice,.footer,.result-actions{display:none!important}.wrap{margin:0;max-width:none;padding:0}.layout{display:block}.result{display:block!important;border:0;box-shadow:none;padding:0}.result-top{padding:0}.review{break-inside:avoid}.stat{background:#fff}}
+
+/* Secure assessment controls */
+.security-status{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#d7f7e9}
+.security-dot{width:8px;height:8px;border-radius:50%;background:#35d39a;box-shadow:0 0 0 4px #35d39a25}
+.security-banner{display:none;margin:0 0 14px;padding:13px 15px;border:2px solid #d92d45;background:#fff0f2;color:#9d1428;border-radius:12px;font-weight:800}
+.security-banner.show{display:block}
+.lock-screen{display:none;position:fixed;inset:0;z-index:100;background:rgba(10,18,39,.94);padding:20px;place-items:center}
+.lock-screen.show{display:grid}
+.lock-card{width:min(520px,100%);background:#fff;border:3px solid #d92d45;border-radius:18px;padding:26px;box-shadow:0 25px 90px #0008;text-align:center}
+.lock-icon{font-size:42px}.lock-card h2{color:#b51f35;margin:8px 0}.lock-card p{color:#4b556b}
+.lock-card input{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:9px;margin:8px 0 12px}
+.lock-error{min-height:20px;color:#c21d36;font-size:12px;font-weight:800}
+.violation-list{font-size:12px;color:#7b2432;text-align:left;background:#fff4f5;border-radius:9px;padding:10px 12px;max-height:100px;overflow:auto}
+.security-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media print{.security-banner,.lock-screen{display:none!important}}
+.cam-box{display:none;position:fixed;right:14px;bottom:14px;z-index:30;background:#101b36;border:2px solid #35d39a;border-radius:12px;padding:5px;box-shadow:0 10px 30px #0005}
+.cam-box video{display:block;width:170px;height:128px;object-fit:cover;border-radius:8px;transform:scaleX(-1);background:#000}
+.cam-label{color:#d7f7e9;font-size:11px;font-weight:800;margin-top:4px;text-align:center}.cam-label i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b4f;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.gate-card{width:min(560px,100%);background:#fff;border-radius:18px;padding:28px;box-shadow:0 25px 90px #0008;text-align:center}
+.gate-card ul{text-align:left;color:#4b556b;font-size:13px;line-height:1.8;margin:12px 0 16px;padding-left:22px}
+.lock-ok{color:#087b5b!important;font-weight:800}
+.lock-card.granted{border-color:#0d9b73}.lock-card.granted h2{color:#087b5b}
+.who{font-weight:800;margin:0 0 6px}
+.question-card{user-select:none;-webkit-user-select:none}.question-card .answer{user-select:text;-webkit-user-select:text}
+
+#pageArea .question-card{min-height:0;margin-bottom:14px;scroll-margin-top:12px}.question{white-space:pre-line}input.answer{user-select:text}
+@media(max-width:1600px){.main>.actions{padding-right:190px}}@media(max-width:850px){.cam-box video{width:96px;height:72px}.cam-label{font-size:9px}.main>.actions{padding-right:118px}.wrap{padding-bottom:110px}}
+@media(min-width:851px){.sidebar{max-height:calc(100vh - 32px);overflow-y:auto}}
+</style>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand"><div class="logo">SC</div><div><h1>Raja Nivi Center</h1><small>Secure Online Assessment</small></div></div>
+            <div class="top-actions"><div class="security-status"><i class="security-dot"></i> SECURE MODE</div><div class="timer" id="timer">--:--</div></div>
+        </header>
+        <div class="wrap">
+            <section class="intro"><div><div class="eyebrow">Online examination</div><h2>{{ test.title }}</h2><p>Camera must stay ON. Do not leave this page or exit full screen.</p></div><div class="pill">&#9679; Timed assessment &middot; {{ test.duration_minutes }} minutes</div></section>
+            <div class="security-banner" id="securityBanner" role="alert" aria-live="assertive"></div>
+            <div class="layout" id="examLayout">
+                <aside class="panel sidebar">
+                    <h3>Candidate details</h3>
+                    <div class="student-card">
+                        <label>CANDIDATE</label><p class="who">{{ candidate.display_name }}</p>
+                        <label>REGISTER NUMBER</label><p class="who">{{ candidate.register_number }}</p>
+                        <label>COLLEGE / DEPARTMENT</label><p class="who">{{ candidate.college }} &middot; {{ candidate.department }}</p>
+                        <label>BATCH</label><p class="who">{{ candidate.batch }}</p>
+                        <label>TEST</label><p class="who">Test {{ test.test_number }} &middot; {{ test.title }}</p>
+                    </div>
+                    <div class="progress-row"><strong>Test progress</strong><span id="progressText">0 / {{ total_questions }} answered</span></div><div class="progress"><span id="progressBar"></span></div>
+                    <h3 style="margin-top:20px">Question navigator</h3><div class="navgrid" id="navgrid"></div>
+                    <div class="legend"><span><i class="dot green"></i>Answered</span><span><i class="dot blue"></i>Current</span><span><i class="dot"></i>Not answered</span></div>
+                    <div class="notice">SECURE TEST RULES: Keep the camera ON and stay in full screen. Changing tab, minimizing, switching windows, exiting full screen, turning the camera off or reloading the page triggers a RED ALERT. The test is locked and the timer pauses until your trainer / admin gives permission.</div>
+                </aside>
+                <main class="main">
+                    <div class="exam-head"><h3 id="sectionTitle"></h3><span id="questionCount"></span></div>
+                    <div class="section-tabs" id="tabs"></div>
+                    <div id="pageArea"></div>
+                    <div class="actions"><button class="btn secondary" id="prevBtn">&larr; Previous page</button><button class="btn primary" id="nextBtn">Save &amp; Next page &rarr;</button></div>
+                    <div class="actions" style="margin-top:14px"><span class="hint">Your answers are saved automatically on the server.</span><button class="btn danger" id="submitBtn">Submit test</button></div>
+                </main>
+            </div>
+        </div>
+        <div class="footer">&copy; Raja Nivi Center &middot; Student learning and assessment</div>
+
+        <div class="cam-box" id="camBox"><video id="camPreview" autoplay muted playsinline></video><div class="cam-label"><i></i>CAMERA ON</div></div>
+
+        <div class="modal-backdrop" id="submitModal"><div class="modal"><h3>Submit your assessment?</h3><p id="submitSummary"></p><div class="modal-actions"><button class="btn secondary" id="cancelSubmit">Continue test</button><button class="btn danger" id="confirmSubmit">Confirm submit</button></div></div></div>
+
+        <!-- START GATE: camera + full screen must be allowed by a click -->
+        <div class="lock-screen" id="gate"><div class="gate-card">
+            <div class="lock-icon">&#127909;</div><h2 id="gateTitle">Start your secure test</h2>
+            <ul><li>Your <b>camera will be ON</b> for the whole test.</li><li>The test runs in <b>full screen</b>.</li><li>Do NOT change tab, minimize, open other windows or reload.</li><li>Any violation shows a <b>RED ALERT</b> and locks the test until your trainer / admin allows you.</li></ul>
+            <div id="declareBox" style="text-align:left;background:#f4f7ff;border:1px solid #cdd8ff;border-radius:10px;padding:11px 13px;margin-bottom:12px;font-size:13px;color:#33415f">
+                <b>{{ candidate.display_name }}</b> &middot; Reg. no. <b>{{ candidate.register_number }}</b><br>
+                <label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px;cursor:pointer"><input type="checkbox" id="declare" style="margin-top:3px"><span>I confirm these are my details, I am taking this test myself, and I will follow the rules. I understand that every red alert is recorded and the test is submitted automatically after {% if test.max_red_alerts %}{{ test.max_red_alerts }} red alerts{% else %}too many violations{% endif %}.</span></label>
+            </div>
+            <div class="lock-error" id="gateError"></div>
+            <button class="btn primary" id="startBtn" style="width:100%;padding:13px">Allow camera &amp; start test</button>
+        </div></div>
+
+        <!-- RED ALERT LOCK SCREEN -->
+        <div class="lock-screen" id="lockScreen"><div class="lock-card" id="lockCard">
+            <div class="lock-icon" id="lockIcon">&#128680;</div><h2 id="lockTitle">RED ALERT - TEST LOCKED</h2>
+            <p id="lockReason"></p>
+            <p id="lockStatus"><b>Waiting for the trainer / admin to give permission&hellip;</b><br>Your answers are saved and the timer is paused. You cannot continue until permission is given.</p>
+            <div class="lock-error" id="lockError"></div>
+            <div class="security-actions"><button class="btn primary" id="resumeBtn" style="display:none;padding:12px 20px">Permission granted &mdash; Resume test</button></div>
+        </div></div>
+
+        {{ questions|json_script:"questions-data" }}
+        {{ state|json_script:"state-data" }}
+        <script>
+const Q=JSON.parse(document.getElementById('questions-data').textContent);
+const S=JSON.parse(document.getElementById('state-data').textContent);
+const CSRF='{{ csrf_token }}';
+const URLS={state:"{% url 'api_state' attempt.id %}",start:"{% url 'api_start' attempt.id %}",save:"{% url 'api_save' attempt.id %}",violation:"{% url 'api_violation' attempt.id %}",submit:"{% url 'api_submit' attempt.id %}",result:"{% url 'exam_result' attempt.id %}"};
+const $=id=>document.getElementById(id);
+let current=0,answers=S.answers||{},seconds=S.secondsLeft,active=false,locked=S.status==='LOCKED',submitted=false;
+let syncH=null,stream=null,timerH=null,camH=null,saveH=null,pollH=null,saveTimer=null,started=false;
+const TOTAL=Q.length;
+const NAMES={0:'Multiple Choice',3:'Multiple Answer',1:'Single Line Answer',4:'True or False',5:'Scenario',2:'Programming'};
+function isAnswered(q){const v=answers[q.id];return v!==undefined&&v!==null&&String(v).trim()!==''}
+/* pages: up to 10 questions of the same section */
+const PAGES=[];Q.forEach((q,i)=>{const p=PAGES[PAGES.length-1];if(p&&p.length<10&&Q[p[0]].section===q.section)p.push(i);else PAGES.push([i])});
+const pageOf=i=>PAGES.findIndex(p=>p.includes(i));
+let page=0;
+function post(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':CSRF},body:JSON.stringify(data||{})}).then(r=>r.json().catch(()=>({})))}
+function persist(){if(submitted||locked||!active)return;return post(URLS.save,{answers}).then(r=>{if(r.seconds_left!==undefined)seconds=r.seconds_left;if(r.ok===false&&r.status==='SUBMITTED')goResult()})}
+let redirecting=false;
+function goResult(){if(redirecting)return;redirecting=true;submitted=true;active=false;[timerH,camH,saveH,syncH,pollH].forEach(clearInterval);stopCamera();try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}location.href=URLS.result}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(persist,800)}
+function formatTime(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+/* ---------- question rendering ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function questionCard(i){
+ const q=Q[i],card=el('article','question-card');card.id='q'+i;
+ const meta=el('div','qmeta');meta.append(el('span','type','Question '+(i+1)+(q.language?' \u00b7 '+q.language:'')),el('span','marks',q.marks+' mark'+(q.marks>1?'s':'')));
+ card.append(meta,el('h2','question',q.q));
+ const area=el('div');card.append(area);
+ if(q.opts.length){const multi=q.type==='MULT',box=el('div','options');
+  if(multi)area.append(el('div','hint','Tick all the correct answers.'));
+  q.opts.forEach(o=>{const l=el('label','option'),r=el('input');r.type=multi?'checkbox':'radio';r.name='q'+q.id;r.value=o.i;
+   r.checked=multi?(answers[q.id]||[]).includes(o.i):answers[q.id]===o.i;
+   r.addEventListener('change',()=>{if(multi){const v=[...box.querySelectorAll('input:checked')].map(x=>+x.value);save(q,v)}else save(q,o.i)});
+   l.append(r,document.createTextNode(o.t));box.append(l)});area.append(box)}
+ else{const code=q.type==='CODE',t=el(code?'textarea':'input','answer'+(code?' codebox':''));t.placeholder=code?'Write your complete program here...':'Type your answer in one line...';t.value=answers[q.id]??'';t.maxLength=5000;t.autocomplete='off';t.spellcheck=false;
+  t.addEventListener('input',()=>save(q,t.value));
+  if(code){t.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');save(q,t.value)}})}
+  area.append(t);if(code)area.append(el('div','hint','Partial marks are given for each correct part. Your trainer may review the marks.'))}
+ const clear=el('button','btn outline','Clear answer');clear.style.marginTop='12px';clear.onclick=()=>{delete answers[q.id];card.replaceWith(questionCard(i));renderNav();updateProgress();scheduleSave()};
+ card.append(clear);return card;
+}
+function render(){
+ const list=PAGES[page],section=Q[list[0]].section;
+ $('sectionTitle').textContent=NAMES[section]||'Questions';
+ $('questionCount').textContent='Page '+(page+1)+' of '+PAGES.length+' \u00b7 Questions '+(list[0]+1)+'-'+(list[list.length-1]+1)+' of '+TOTAL;
+ $('pageArea').replaceChildren(...list.map(questionCard));
+ const tabs=$('tabs');tabs.innerHTML='';[...new Set(Q.map(q=>q.section))].forEach(sec=>{const b=el('button','tab'+(sec===section?' active':''),NAMES[sec]);b.onclick=()=>goTo(Q.findIndex(q=>q.section===sec));tabs.append(b)});
+ $('prevBtn').disabled=page===0;$('nextBtn').textContent=page===PAGES.length-1?'Review & submit \u2192':'Save & Next page \u2192';renderNav();updateProgress();
+}
+function goTo(i,scroll){current=i;page=pageOf(i);render();(scroll?$('q'+i):$('sectionTitle')).scrollIntoView({block:'start'})}
+function save(q,v){if(Array.isArray(v)&&!v.length)delete answers[q.id];else answers[q.id]=v;current=Q.indexOf(q);renderNav();updateProgress();scheduleSave()}
+function renderNav(){const n=$('navgrid');n.innerHTML='';Q.forEach((q,i)=>{const b=document.createElement('button');b.className='qnav'+(PAGES[page].includes(i)?' active':'')+(isAnswered(q)?' answered':'');b.textContent=i+1;b.onclick=()=>goTo(i,true);n.append(b)})}
+function updateProgress(){const n=Q.filter(isAnswered).length;$('progressText').textContent=n+' / '+TOTAL+' answered';$('progressBar').style.width=(n/TOTAL*100)+'%'}
+
+/* ---------- camera + full screen ---------- */
+function camLive(){return stream&&stream.getVideoTracks().length>0&&stream.getVideoTracks().every(t=>t.readyState==='live'&&t.enabled)}
+async function startCamera(){
+ if(camLive())return true;
+ try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}catch(e){return false}
+ $('camPreview').srcObject=stream;$('camBox').style.display='block';
+ stream.getVideoTracks().forEach(t=>{t.onended=()=>violation('Camera was turned off or disconnected.')});
+ return true;
+}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop())}$('camBox').style.display='none'}
+async function enterFull(){if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}
+
+/* ---------- timers ---------- */
+function tick(){if(!active||locked||submitted)return;seconds--;if(seconds<=0){seconds=0;doSubmit(true)}$('timer').textContent=formatTime(seconds);$('timer').classList.toggle('warn',seconds<=300)}
+function startTimers(){if(started)return;started=true;timerH=setInterval(tick,1000);camH=setInterval(()=>{if(active&&!locked&&!submitted&&!camLive())violation('Camera was turned off or disconnected.')},1500);saveH=setInterval(persist,15000);syncH=setInterval(()=>{if(active&&!locked&&!submitted)syncState()},3000)}
+
+/* ---------- RED ALERT ---------- */
+function showLock(reason){
+ $('lockCard').classList.remove('granted');$('lockIcon').textContent='\ud83d\udea8';$('lockTitle').textContent='RED ALERT - TEST LOCKED';
+ $('lockReason').textContent=(reason||'Rule violation')+' Your answers are saved. The timer is paused.';
+ $('lockStatus').className='';$('lockStatus').innerHTML='<b>Waiting for the trainer / admin to give permission&hellip;</b><br>You cannot continue until permission is given.';
+ $('resumeBtn').style.display='none';$('lockError').textContent='';
+ const b=$('securityBanner');b.textContent='SECURITY ALERT: '+(reason||'Rule violation')+' The test is locked. Call your trainer / admin.';b.style.cssText='';b.classList.add('show');
+ $('lockScreen').classList.add('show');
+}
+function violation(reason){
+ if(!active||locked||submitted)return;
+ locked=true;showLock(reason);
+ post(URLS.violation,{reason,answers}).then(r=>{if(r.status==='SUBMITTED')goResult()});
+ startPolling();
+}
+function startPolling(){
+ clearInterval(pollH);
+ pollH=setInterval(async()=>{
+  try{const r=await fetch(URLS.state,{headers:{'X-Requested-With':'fetch'}}).then(x=>x.json());
+   if(r.status==='IN_PROGRESS'&&locked){clearInterval(pollH);permissionGranted()}
+   else if(r.status==='SUBMITTED'){goResult()}}catch(e){}
+ },2000);
+}
+function permissionGranted(){
+ $('lockCard').classList.add('granted');$('lockIcon').textContent='\u2705';$('lockTitle').textContent='PERMISSION GRANTED';
+ $('lockStatus').className='lock-ok';$('lockStatus').textContent='Your trainer / admin allowed you to continue. Click the button to turn the camera on, enter full screen and resume the test.';
+ $('resumeBtn').style.display='inline-block';
+}
+$('resumeBtn').onclick=async()=>{
+ $('lockError').textContent='';
+ if(!(await startCamera())){$('lockError').textContent='Camera permission is required to resume.';return}
+ try{await enterFull()}catch(e){$('lockError').textContent='Full screen is required to resume.';return}
+ const s=await post(URLS.start,{declaration:true});
+ if(!s.ok){if(s.status==='SUBMITTED'){goResult();return}$('lockError').textContent=s.error||'Could not resume the test. Ask your trainer.';return}
+ seconds=s.seconds_left;$('timer').textContent=formatTime(seconds);locked=false;active=true;
+ $('lockScreen').classList.remove('show');
+ const b=$('securityBanner');b.textContent='Access restored by your trainer / admin at '+new Date().toLocaleTimeString()+'. Please continue the test.';b.style.borderColor='#0d9b73';b.style.background='#eafaf4';b.style.color='#087b5b';b.classList.add('show');
+ startTimers();
+};
+
+/* ---------- server is the boss: sync lock state from the server ---------- */
+async function syncState(){
+ try{const r=await fetch(URLS.state).then(x=>x.json());
+  if(r.status==='SUBMITTED'){goResult();return 'SUBMITTED'}
+  if(active&&!locked&&r.status==='IN_PROGRESS'&&r.seconds_left!==undefined){seconds=r.seconds_left}
+  if(r.status==='LOCKED'&&!locked){locked=true;active=false;$('gate').classList.remove('show');showLock(r.reason||'This test is locked.');startPolling()}
+  return r.status}catch(e){return null}
+}
+/* ---------- start gate ---------- */
+$('startBtn').onclick=async()=>{
+ $('gateError').textContent='';
+ if((await syncState())==='LOCKED')return;
+ if(S.needsDeclaration&&!$('declare').checked){$('gateError').textContent='Please tick the declaration to continue.';return}
+ $('startBtn').disabled=true;
+ if(!(await startCamera())){$('gateError').textContent='Camera permission is required. Allow the camera in the browser and click again.';$('startBtn').disabled=false;return}
+ try{await enterFull()}catch(e){$('gateError').textContent='Full screen could not start. Allow full screen and click again.';$('startBtn').disabled=false;return}
+ const s=await post(URLS.start,{declaration:$('declare').checked});
+ if(!s.ok){if(s.status==='SUBMITTED'){goResult();return}$('gateError').textContent=s.error||'The test could not be started. Ask your trainer.';$('startBtn').disabled=false;return}
+ seconds=s.seconds_left;$('timer').textContent=formatTime(seconds);
+ $('gate').classList.remove('show');active=true;startTimers();
+};
+$('declareBox').style.display=S.needsDeclaration?'block':'none';
+
+/* ---------- rules while the test is active ---------- */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)violation('You switched tabs, minimized the browser, or left the test page.')});
+window.addEventListener('blur',()=>violation('The test window lost focus. Do not open other windows or applications.'));
+document.addEventListener('fullscreenchange',()=>{if(active&&!locked&&!submitted&&!document.fullscreenElement)violation('You exited full-screen mode.')});
+['copy','paste','cut','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{if(active&&!submitted)e.preventDefault()}));
+document.addEventListener('keydown',e=>{if(!active||submitted)return;const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;if(e.key==='F12'||e.key==='PrintScreen'||(c&&['p','s','u'].includes(k))||(c&&e.shiftKey&&['i','j','c'].includes(k)))e.preventDefault()});  /* block print / save / view-source / dev-tools shortcuts */
+window.addEventListener('beforeprint',()=>{if(active&&!submitted)violation('Printing during the test is not allowed.')});
+window.addEventListener('beforeunload',e=>{if(active&&!locked&&!submitted){e.preventDefault();e.returnValue='Your assessment is in progress.'}});
+window.addEventListener('pagehide',()=>{ /* reload / close / leaving the page = RED ALERT recorded on the server */
+ if(active&&!locked&&!submitted){const f=new FormData();f.append('csrfmiddlewaretoken',CSRF);f.append('reason','The test page was reloaded, closed or left.');f.append('answers',JSON.stringify(answers));f.append('seconds_left',seconds);navigator.sendBeacon(URLS.violation,f)}
+});
+
+/* ---------- buttons ---------- */
+$('prevBtn').onclick=()=>{if(page>0)goTo(PAGES[page-1][0])};
+$('nextBtn').onclick=()=>{persist();if(page<PAGES.length-1)goTo(PAGES[page+1][0]);else openSubmit()};
+$('submitBtn').onclick=openSubmit;$('cancelSubmit').onclick=()=>$('submitModal').classList.remove('show');$('confirmSubmit').onclick=()=>doSubmit(false);
+function openSubmit(){if(locked)return;const e=Q.filter(q=>!isAnswered(q)).length;$('submitSummary').textContent='You have '+e+' unanswered question(s). After submission, answers cannot be changed.';$('submitModal').classList.add('show')}
+
+/* ---------- submit (the result page is shown by the server) ---------- */
+async function doSubmit(auto){
+ if(submitted||locked)return;
+ const r=await post(URLS.submit,{answers});
+ if(!r.ok){$('submitModal').classList.remove('show');if(r.status==='LOCKED'){locked=true;showLock('The server has locked this test.');startPolling()}else if(r.status==='SUBMITTED'){goResult()}return}
+ goResult();
+}
+
+/* ---------- page load ---------- */
+$('timer').textContent=formatTime(seconds);render();
+if(locked){$('lockScreen').classList.add('show');showLock(S.reason||'This test was locked earlier.');startPolling()}  /* reloaded while locked: stay locked until permission */
+else{$('gate').classList.add('show');syncState()}  /* reloaded: server may already have locked it */
+        </script>
+    </body>
+</html>

@@ -1,0 +1,26 @@
+1. Student opens exam page: http://127.0.0.1:8000/exams/take/1/
+   Start gate visible: True
+2. After "Allow camera & start": gate hidden=True, camera box visible=True, fullscreen=True
+   Camera track live: live
+3. Student answered Q1 and Q2 (autosaved)
+4. RED ALERT triggered (window focus lost): lock screen visible=True
+   Lock text: The test window lost focus. Do not open other windows or applications. Your answers are saved. The timer is paused.
+   Test area covered by lock screen (clicks blocked): True
+   Student tries to submit while locked -> server replies: 403 Test is locked. Wait for the invigilator.
+   Student tries to save/change answers while locked -> HTTP 403
+5. Trainer panel shows RED ALERT row: student1 | Model Test 1 | RED ALERT - LOCKED | 29:58 | The test window lost focus. Do not open other windows or applications. | 11:45:59 | Allow student to continue
+   Student still locked after 3s with no permission: True, resume button visible=False
+6. Trainer clicked "Allow student to continue"
+7. Student screen: PERMISSION GRANTED
+8. Student clicked Resume: lock hidden=True, fullscreen=True
+   Previous answers kept: Q1 radio checked after navigating back
+   Q1 answered state: True
+9. Submitted. Result: score 9/24 | correct 9 | wrong 0 | unanswered 2 | Auto-scored percentage: 38% · Red alerts: 1 · Submitted: 12/19/2026, 5:16:07 PM
+10. Re-open submitted test -> redirected to: http://127.0.0.1:8000/accounts/student-dashboard/
+11. Reloading the page during a test -> lock screen visible=True | The test page was reloaded, closed or left. Your answers are saved. The timer is paused.
+
+DATABASE after test:
+  attempt id=1 student=student1 status=SUBMITTED score=9
+  attempt id=2 student=student1 status=LOCKED score=0
+  incident id=1 attempt=1 reason="The test window lost focus. Do not open other windows or applications." allowed=1 approved_by=trainer1
+  incident id=2 attempt=2 reason="The test page was reloaded, closed or left." allowed=0 approved_by=None

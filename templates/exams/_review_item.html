@@ -1,0 +1,38 @@
+<div class="q-card {{ item.status }}">
+  <h4>
+    Question {{ item.no }}.
+    <span class="badge {% if item.status == 'correct' %}green{% elif item.status == 'pending' or item.status == 'partial' %}amber{% else %}red{% endif %}">
+      {% if item.status == 'correct' %}Correct{% elif item.status == 'partial' %}Partial marks{% elif item.status == 'wrong' %}Wrong{% elif item.status == 'unanswered' %}Not answered{% else %}Waiting for instructor{% endif %}
+    </span>
+    {% if item.status == 'pending' %}<span class="muted">{{ item.marks }} mark{{ item.marks|pluralize }}</span>{% else %}<b>{{ item.awarded }}/{{ item.marks }} marks</b>{% endif %}
+    {% if item.language %}<span class="badge blue">{{ item.language }}</span>{% endif %}
+  </h4>
+  <div>{{ item.q|linebreaksbr }}</div>
+  {% if item.type == 'CODE' %}
+    <div class="q-row"><b>Your program:</b></div>
+    {% if item.status == 'unanswered' %}<div class="bad">Not answered</div>{% else %}<pre class="code">{{ item.your }}</pre>{% endif %}
+    {% if item.checks %}
+      <div class="q-row"><b>Automatic check:</b></div>
+      <ul style="list-style:none">{% for c in item.checks %}<li class="{% if c.ok %}ok{% else %}bad{% endif %}">{% if c.ok %}&#10004; {{ c.marks }}{% else %}&#10008; 0{% endif %}/{{ c.marks }} &nbsp;{{ c.label }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if item.by == 'trainer' %}<div class="why"><b>Marks given by trainer:</b> {{ item.awarded }}/{{ item.marks }}{% if item.note %} &middot; {{ item.note }}{% endif %}</div>{% endif %}
+    {% if is_staff and item.status != 'unanswered' %}
+      <form method="POST" action="{% url 'set_code_marks' attempt.id item.id %}" class="toolbar noprint" style="margin:10px 0 0">
+        {% csrf_token %}
+        <label>Marks <input class="form-control" style="min-width:80px;width:90px;display:inline-block" type="number" name="marks" min="0" max="{{ item.marks }}" value="{% if item.status != 'pending' %}{{ item.awarded }}{% endif %}" required></label>
+        <input class="form-control" type="text" name="note" maxlength="300" placeholder="Comment (optional)" value="{{ item.note }}">
+        <button class="btn btn-sm" type="submit">Save marks</button>
+      </form>
+    {% endif %}
+    {% if show_answers and item.model_answer %}
+      <div class="q-row"><b>Sample solution:</b></div>
+      <pre class="code">{{ item.model_answer }}</pre>
+    {% endif %}
+  {% else %}
+    <div class="q-row"><b>Your answer:</b> <span class="{% if item.status == 'correct' %}ok{% else %}bad{% endif %}">{{ item.your }}</span></div>
+    {% if show_answers and item.status != 'correct' %}
+      <div class="q-row"><b>Correct answer:</b> <span class="ok">{{ item.correct_answer }}</span></div>
+    {% endif %}
+  {% endif %}
+  {% if show_answers and item.explain %}<div class="why"><b>Explanation:</b> {{ item.explain }}</div>{% endif %}
+</div>

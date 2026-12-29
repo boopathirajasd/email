@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}
+  Admin Dashboard
+{% endblock %}
+{% block content %}
+  <div class="welcome">
+    <h1>Admin Dashboard</h1>
+    <p>
+      Welcome to Raja Nivi Center Administration Panel.
+    </p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3>Total Students</h3>
+      <div class="number">
+        {{ total_students }}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Total Trainers</h3>
+      <div class="number">
+        {{ total_trainers }}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Training Videos</h3>
+      <div class="number">
+        {{ total_videos }}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Total Model Tests</h3>
+      <div class="number">
+        {{ total_tests }}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Published Tests</h3>
+      <div class="number">
+        {{ published_tests }}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Exam Attempts</h3>
+      <div class="number">
+        {{ total_attempts }}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Pending Security Incidents</h3>
+      <div class="number">
+        {{ pending_incidents }}
+      </div>
+    </div>
+  </div>
+  <div class="tiles">
+  <a class="tile" href="{% url 'start_requests' %}"><div class="ico">&#9989;</div><h3>Start requests</h3><p>Allow waiting students to start their test.</p></a>
+  <a class="tile" href="{% url 'add_student' %}"><div class="ico">&#10133;</div><h3>Add new student</h3><p>Create a student login and assign tests in one step.</p></a>
+  <a class="tile" href="{% url 'assign_center' %}"><div class="ico">&#128221;</div><h3>Assign tests</h3><p>Give many tests to many students; set tests for new students.</p></a>
+  <a class="tile" href="{% url 'attendees' %}"><div class="ico">&#127891;</div><h3>Student details and attendees</h3><p>See candidate details, choose who attends each test, download CSV.</p></a>
+  <a class="tile" href="{% url 'results_list' %}"><div class="ico">&#128202;</div><h3>Test results</h3><p>Scores, red alerts and the full answer review of every student.</p></a>
+  <a class="tile" href="{% url 'proctor_panel' %}"><div class="ico">&#128680;</div><h3>Live proctoring</h3><p>Watch running tests and allow locked students to continue.</p></a>
+  <a class="tile" href="/admin/"><div class="ico">&#9881;</div><h3>Django Admin</h3><p>Add questions, tests, students and trainers; set test options.</p></a>
+</div>
+
+{% endblock %}

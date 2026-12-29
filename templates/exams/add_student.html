@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Add New Student{% endblock %}
+{% block content %}
+  <div class="welcome"><h1>Add New Student</h1><p>Create the login and assign tests in one step. Tests marked "auto assign" are added automatically.</p></div>
+  <div class="section" style="margin-top:0">
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px">
+        {% for field in form %}{% if field.name != 'tests' %}
+          <div class="form-group">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.name == 'password1' %}<small>At least 8 characters, not only numbers, not a common word.</small>{% endif %}</div>
+        {% endif %}{% endfor %}
+      </div>
+      <h2>Assign tests</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-bottom:18px">
+        {% for box in form.tests %}<label>{{ box.tag }} {{ box.choice_label }}</label>{% empty %}<p class="muted">No published tests yet.</p>{% endfor %}
+      </div>
+      <button class="btn" type="submit">Create student</button>
+    </form>
+  </div>
+{% endblock %}

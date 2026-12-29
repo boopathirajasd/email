@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}My Candidate Details{% endblock %}
+{% block content %}
+  <div class="auth-card" style="max-width:560px">
+    <h2>My Candidate Details</h2>
+    <p class="muted" style="margin-bottom:18px;text-align:center">These details are shown on your test and result. All fields are required before you can take a test.</p>
+    <form method="POST">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label>{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p style="color:red;">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn" style="width:100%;">Save details</button>
+    </form>
+  </div>
+{% endblock %}

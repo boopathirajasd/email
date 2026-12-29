@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Test Results{% endblock %}
+{% block content %}
+  <div class="welcome">
+    <h1>Test Results</h1>
+    <p>Every submitted test with score, red alerts and a link to the full answer review.</p>
+  </div>
+  <div class="section" style="margin-top:0">
+    <form method="GET" class="toolbar">
+      <select name="test" class="form-control" onchange="this.form.submit()">
+        <option value="">All tests</option>
+        {% for t in tests %}<option value="{{ t.id }}" {% if test and test.id == t.id %}selected{% endif %}>Test {{ t.test_number }} - {{ t.title }}</option>{% endfor %}
+      </select>
+      <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search name or reg. no">
+      <button class="btn btn-light" type="submit">Search</button>
+      <a class="btn btn-light" href="{% url 'results_export' %}?{{ export_query }}">Download CSV</a>
+    </form>
+    <div class="scroll-x">
+    <table>
+      <thead><tr><th>Student</th><th>Reg. no</th><th>Batch</th><th>Test</th><th>Score</th><th>Red alerts</th><th>Submitted</th><th></th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td><b>{{ r.attempt.student.display_name }}</b></td>
+            <td>{{ r.attempt.student.register_number|default:"-" }}</td>
+            <td>{{ r.attempt.student.batch|default:"-" }}</td>
+            <td>{{ r.attempt.model_test.title }}</td>
+            <td>{{ r.attempt.score }} / {{ r.total }} <span class="muted">({{ r.percent }}%)</span></td>
+            <td><span class="badge {% if r.attempt.alerts %}red{% else %}green{% endif %}">{{ r.attempt.alerts }}</span>{% if r.attempt.auto_submitted %} <span class="badge amber" title="{{ r.attempt.submit_note }}">auto-submitted</span>{% endif %}</td>
+            <td>{{ r.attempt.submitted_at|date:"d M Y, H:i" }}</td>
+            <td><a class="btn btn-sm" href="{% url 'exam_result' r.attempt.id %}">View answers</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8">No submitted tests yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+{% endblock %}

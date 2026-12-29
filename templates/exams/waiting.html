@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Waiting for permission{% endblock %}
+{% block content %}
+  <div class="auth-wrap"><div class="auth-card" style="text-align:center">
+    <h2>Waiting for admin permission</h2>
+    <p><b>{{ test.title }}</b></p>
+    <p style="margin:14px 0">Your request was sent. Keep this page open. The test page opens automatically after the admin / trainer allows you.</p>
+    <p class="muted">{{ test.total_marks }} marks &middot; {{ test.duration_minutes }} minutes. The timer has not started.</p>
+  </div></div>
+  <script>
+    setInterval(async()=>{try{const r=await fetch("{% url 'approval_state' assignment.id %}").then(x=>x.json());if(r.approved)location.reload()}catch(e){}},4000);
+  </script>
+{% endblock %}

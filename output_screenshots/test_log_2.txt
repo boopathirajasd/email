@@ -1,0 +1,4 @@
+A. Reopening the test that was locked by reload -> still locked: RED ALERT - TEST LOCKED
+B. Trainer allowed, student resumed. Camera live: live
+C. Camera turned OFF -> RED ALERT: Camera was turned off or disconnected. Your answers are saved. The timer is paused.
+D. Exit full screen -> RED ALERT: You exited full-screen mode. Your answers are saved. The timer is paused.

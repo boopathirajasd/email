@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Live Proctoring{% endblock %}
+{% block content %}
+<div class="welcome">
+  <h1>Live Proctoring Panel</h1>
+  <p>Students who break a rule are LOCKED (red alert). They can start again only after you click <b>Allow</b>.</p>
+</div>
+<div class="section" style="margin-top:0">
+  <h2>Running and locked tests <small id="stamp" style="font-weight:normal;color:#667085;font-size:13px"></small></h2>
+  <table>
+    <thead><tr><th>Student</th><th>Test</th><th>Status</th><th>Time left</th><th>Red alert reason</th><th>Time</th><th>Action</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="7">Loading...</td></tr></tbody>
+  </table>
+</div>
+<style>
+  tr.locked td{background:#fff0f2;color:#9d1428;font-weight:bold}
+  .badge{white-space:nowrap;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+  .badge.red{background:#d92d45;color:#fff}.badge.green{background:#e5f7ef;color:#13734d}
+  .btn-allow{background:#0d9b73}
+</style>
+<script>
+const CSRF = '{{ csrf_token }}';
+function fmt(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function cell(tr,text){const td=document.createElement('td');td.textContent=text;tr.append(td);return td}
+async function allow(id,btn){
+  btn.disabled=true;
+  await fetch('/exams/proctor/allow/'+id+'/',{method:'POST',headers:{'X-CSRFToken':CSRF}});
+  load();
+}
+async function load(){
+  const data = await fetch("{% url 'proctor_live' %}").then(r=>r.json());
+  const body = document.getElementById('rows'); body.innerHTML='';
+  if(!data.rows.length){const tr=document.createElement('tr');const td=cell(tr,'No student is taking a test right now.');td.colSpan=7;body.append(tr)}
+  data.rows.forEach(r=>{
+    const tr=document.createElement('tr'); if(r.status==='LOCKED') tr.className='locked';
+    cell(tr,r.student); cell(tr,r.test);
+    const st=document.createElement('td'); const b=document.createElement('span');
+    b.className='badge '+(r.status==='LOCKED'?'red':'green'); b.textContent=r.status==='LOCKED'?'RED ALERT - LOCKED':'In progress'; st.append(b); tr.append(st);
+    cell(tr,fmt(r.seconds_left)); cell(tr,r.reason||'-'); cell(tr,r.when||'-');
+    const act=document.createElement('td');
+    if(r.status==='LOCKED' && r.incident_id){const bt=document.createElement('button');bt.className='btn btn-allow';bt.textContent='Allow student to continue';bt.onclick=()=>allow(r.incident_id,bt);act.append(bt)}
+    else act.textContent='-';
+    tr.append(act); body.append(tr);
+  });
+  document.getElementById('stamp').textContent='(updated '+new Date().toLocaleTimeString()+')';
+}
+load(); setInterval(load,3000);
+</script>
+{% endblock %}

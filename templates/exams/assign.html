@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Assign Tests{% endblock %}
+{% block content %}
+  <div class="welcome"><h1>Assign Tests</h1><p>Tick tests, tick students, then assign. Students with no test are listed first.</p>
+    <p><a class="btn" href="{% url 'add_student' %}">+ Add new student</a></p></div>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="section" style="margin-top:0">
+      <h2>1. Tests</h2>
+      <div class="scroll-x"><table>
+        <thead><tr><th>Assign now</th><th>Test</th><th>Marks</th><th>Auto assign to new students</th></tr></thead>
+        <tbody>{% for t in tests %}<tr>
+          <td><input type="checkbox" name="tests" value="{{ t.id }}" aria-label="Assign {{ t.title }}"></td>
+          <td>{{ t.test_number }}. {{ t.title }}{% if not t.is_published %} <span class="badge amber">not published</span>{% endif %}</td>
+          <td>{{ t.total_marks }}</td>
+          <td><input type="checkbox" name="auto" value="{{ t.id }}" {% if t.auto_assign_new %}checked{% endif %} aria-label="Auto assign {{ t.title }}"></td>
+        </tr>{% empty %}<tr><td colspan="4">No tests yet.</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <div class="actions-row"><button class="btn btn-light" name="action" value="auto">Save auto-assign setting</button></div>
+    </div>
+    <div class="section">
+      <h2>2. Students</h2>
+      <div class="scroll-x"><table>
+        <thead><tr><th><input type="checkbox" onclick="document.querySelectorAll('.pick').forEach(c=>c.checked=this.checked)" aria-label="Select all"></th><th>Name</th><th>Reg. no</th><th>Batch</th><th>Tests assigned</th></tr></thead>
+        <tbody>{% for s in students %}<tr>
+          <td><input class="pick" type="checkbox" name="students" value="{{ s.id }}" aria-label="Select {{ s.username }}"></td>
+          <td><b>{{ s.display_name }}</b> <span class="muted">{{ s.username }}</span></td>
+          <td>{{ s.register_number|default:"-" }}</td><td>{{ s.batch|default:"-" }}</td>
+          <td>{% if s.assigned %}<span class="badge green">{{ s.assigned }}</span>{% else %}<span class="badge amber">New - no test</span>{% endif %}</td>
+        </tr>{% empty %}<tr><td colspan="5">No students yet.</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <div class="actions-row"><button class="btn" name="action" value="assign">Assign ticked tests to ticked students</button></div>
+    </div>
+  </form>
+{% endblock %}
