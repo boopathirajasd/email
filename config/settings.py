@@ -358,3 +358,4 @@ EMAIL_TIMEOUT = 15
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or 'no-reply@rajanivi.local'
 
 SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')  # Example: https://your-site.vercel.app
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
