@@ -1,5 +1,8 @@
+
 from pathlib import Path
 import os
+import dj_database_url
+
 
 # =====================================================
 # BASE CONFIGURATION
@@ -7,19 +10,46 @@ import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Read KEY=value lines from the .env file (never upload that file to GitHub)
-if (BASE_DIR / '.env').exists():
-    for line in (BASE_DIR / '.env').read_text(encoding='utf-8-sig').splitlines():
+
+# =====================================================
+# ENVIRONMENT VARIABLES
+# =====================================================
+
+# Read KEY=value lines from the local .env file.
+# Never upload the .env file to GitHub.
+
+ENV_FILE = BASE_DIR / '.env'
+
+if ENV_FILE.exists():
+    for line in ENV_FILE.read_text(
+        encoding='utf-8-sig'
+    ).splitlines():
+
         if '=' in line and not line.lstrip().startswith('#'):
             key, value = line.split('=', 1)
-            os.environ.setdefault(key.strip(), value.strip())
+            os.environ.setdefault(
+                key.strip(),
+                value.strip()
+            )
 
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'dev-only-change-me-in-production'
-)
 
-DEBUG = os.environ.get('DEBUG', '1') == '1'
+# dev-only-change-me-in-production=====================================================
+# SECRET KEY AND DEBUG
+# =====================================================
+
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me-in-")
+
+DEBUG = os.environ.get("DEBUG", "False") == "True"
+
+if not SECRET_KEY or SECRET_KEY == "dev-only-change-me-in-":
+    raise RuntimeError(
+        "Set a real SECRET_KEY environment variable when DEBUG is False."
+    )
+
+
+# =====================================================
+# ALLOWED HOSTS
+# =====================================================
 
 ALLOWED_HOSTS = [
     '127.0.0.1',
@@ -27,14 +57,18 @@ ALLOWED_HOSTS = [
     'testserver',
     '.vercel.app',
 ] + [
-    h.strip()
-    for h in os.environ.get('ALLOWED_HOSTS', '').split(',')
-    if h.strip()
+    host.strip()
+    for host in os.environ.get(
+        'ALLOWED_HOSTS', ''
+    ).split(',')
+    if host.strip()
 ]
+
 
 if not DEBUG and SECRET_KEY == 'dev-only-change-me-in-production':
     raise RuntimeError(
-        'Set a real SECRET_KEY environment variable when DEBUG=0.'
+        'Set a real SECRET_KEY environment variable '
+        'when DEBUG is False.'
     )
 
 
@@ -43,12 +77,16 @@ if not DEBUG and SECRET_KEY == 'dev-only-change-me-in-production':
 # =====================================================
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://' + h.strip()
-    for h in os.environ.get('ALLOWED_HOSTS', '').split(',')
-    if h.strip()
+    'https://' + host.strip()
+    for host in os.environ.get(
+        'ALLOWED_HOSTS', ''
+    ).split(',')
+    if host.strip()
 ]
 
-CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
+CSRF_TRUSTED_ORIGINS.append(
+    'https://*.vercel.app'
+)
 
 
 # =====================================================
@@ -125,9 +163,22 @@ TEMPLATES = [
 # DATABASE CONFIGURATION
 # =====================================================
 
-DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite')
+# Read Neon PostgreSQL connection URL.
+DATABASE_URL = os.environ.get('DATABASE_URL')
 
-if DB_ENGINE == 'mysql':
+# 1. Production: Neon PostgreSQL
+if DATABASE_URL:
+
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=0,
+            ssl_require=True
+        )
+    }
+
+# 2. Local: MySQL
+elif os.environ.get('DB_ENGINE', 'sqlite') == 'mysql':
 
     DATABASES = {
         'default': {
@@ -160,7 +211,8 @@ if DB_ENGINE == 'mysql':
         }
     }
 
-elif DB_ENGINE == 'postgres':
+# 3. Local: PostgreSQL
+elif os.environ.get('DB_ENGINE') == 'postgres':
 
     DATABASES = {
         'default': {
@@ -174,18 +226,21 @@ elif DB_ENGINE == 'postgres':
 
             'HOST': os.environ.get('DB_HOST'),
 
-            'PORT': os.environ.get('DB_PORT', '5432'),
+            'PORT': os.environ.get(
+                'DB_PORT',
+                '5432'
+            ),
 
-            'CONN_MAX_AGE': 60,
+            'CONN_MAX_AGE': 0,
         }
     }
 
+# 4. Local: SQLite
 else:
 
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
@@ -314,6 +369,11 @@ X_FRAME_OPTIONS = 'DENY'
 
 SECURE_REFERRER_POLICY = 'same-origin'
 
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
+
 
 # =====================================================
 # PRODUCTION SECURITY
@@ -325,7 +385,9 @@ if not DEBUG:
 
     CSRF_COOKIE_SECURE = True
 
-    SECURE_SSL_REDIRECT = True
+    # Vercel already provides HTTPS.
+    # Avoid redirect loops behind the proxy.
+    SECURE_SSL_REDIRECT = False
 
     SECURE_HSTS_SECONDS = 31536000
 
@@ -333,29 +395,50 @@ if not DEBUG:
 
 
 # =====================================================
-# EMAIL (test link to students)
+# EMAIL CONFIGURATION
 # =====================================================
 
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_USER = os.environ.get(
+    'EMAIL_HOST_USER',
+    ''
+)
 
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '').replace(' ', '')  # Gmail App Password
+EMAIL_HOST_PASSWORD = os.environ.get(
+    'EMAIL_HOST_PASSWORD',
+    ''
+).replace(' ', '')
 
-# Without email settings the message is only printed in the terminal
+EMAIL_HOST = os.environ.get(
+    'EMAIL_HOST',
+    'smtp.gmail.com'
+)
+
+EMAIL_PORT = int(
+    os.environ.get('EMAIL_PORT', '587')
+)
+
+EMAIL_USE_TLS = True
+
+EMAIL_TIMEOUT = 15
+
+
+# Use SMTP when credentials are available.
+# Otherwise use the console backend.
+
 EMAIL_BACKEND = (
     'django.core.mail.backends.smtp.EmailBackend'
     if EMAIL_HOST_USER and EMAIL_HOST_PASSWORD
     else 'django.core.mail.backends.console.EmailBackend'
 )
 
-EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 
-EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+DEFAULT_FROM_EMAIL = (
+    EMAIL_HOST_USER or 'no-reply@rajanivi.local'
+)
 
-EMAIL_USE_TLS = True
 
-EMAIL_TIMEOUT = 15
+SITE_URL = os.environ.get(
+    'SITE_URL',
+    ''
+).rstrip('/')
 
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or 'no-reply@rajanivi.local'
-
-SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')  # Example: https://your-site.vercel.app
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
