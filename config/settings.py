@@ -443,3 +443,25 @@ SITE_URL = os.environ.get(
 ).rstrip('/')
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')  # Trust Vercel HTTPS header
+
+# ===== ONLINE SETUP BLOCK =====
+from urllib.parse import urlsplit, unquote
+
+if os.environ.get('DATABASE_URL'):  # Neon database (online)
+    _db = urlsplit(os.environ['DATABASE_URL'])
+    DATABASES = {'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': _db.path.lstrip('/'),
+        'USER': unquote(_db.username or ''),
+        'PASSWORD': unquote(_db.password or ''),
+        'HOST': _db.hostname,
+        'PORT': _db.port or 5432,
+        'OPTIONS': {'sslmode': 'require'},
+    }}
+
+if os.environ.get('VERCEL'):  # Running on Vercel
+    DEBUG = False
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SITE_URL = SITE_URL or 'https://email-eta-nine.vercel.app'
