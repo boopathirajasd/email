@@ -442,3 +442,4 @@ SITE_URL = os.environ.get(
     ''
 ).rstrip('/')
 
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')  # Trust Vercel HTTPS header
