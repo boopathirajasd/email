@@ -37,11 +37,11 @@ if ENV_FILE.exists():
 # SECRET KEY AND DEBUG
 # =====================================================
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me-in-")
+SECRET_KEY = os.environ.get("SECRET_KEY", "**********")
 
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 
-if not SECRET_KEY or SECRET_KEY == "dev-only-change-me-in-":
+if not SECRET_KEY or SECRET_KEY == "********":
     raise RuntimeError(
         "Set a real SECRET_KEY environment variable when DEBUG is False."
     )
@@ -65,7 +65,7 @@ ALLOWED_HOSTS = [
 ]
 
 
-if not DEBUG and SECRET_KEY == 'dev-only-change-me-in-production':
+if not DEBUG and SECRET_KEY == '*************':
     raise RuntimeError(
         'Set a real SECRET_KEY environment variable '
         'when DEBUG is False.'
